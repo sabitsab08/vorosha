@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOROSHA Gadget — Premium Product</title>
+  <meta name="description" content="Premium product landing page with fast and simple ordering.">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+
+    :root {
+      --primary: #3157e8;
+      --primary-dark: #2444c7;
+      --primary-soft: #eef2ff;
+      --accent: #16a085;
+      --text: #172033;
+      --muted: #68738a;
+      --border: #e7eaf1;
+      --bg: #f7f9fc;
+      --white: #ffffff;
+      --danger: #e04f5f;
+      --shadow: 0 20px 60px rgba(31, 45, 75, 0.09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    button, input, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(231, 234, 241, 0.8);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .nav-btn {
+      border: 0;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 10px 17px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 75px;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(49, 87, 232, 0.09), transparent 28%),
+        radial-gradient(circle at 90% 80%, rgba(22, 160, 133, 0.08), transparent 25%),
+        var(--white);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    /* Product gallery */
+    .product-visual {
+      background: var(--white);
+    }
+
+    .main-image-wrap {
+      aspect-ratio: 1 / 1;
+      background: #f3f6fb;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .main-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.25s ease, transform 0.35s ease;
+    }
+
+    .main-image-wrap:hover .main-image {
+      transform: scale(1.015);
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 2;
+      background: var(--danger);
+      color: white;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(224, 79, 95, 0.22);
+    }
+
+    .thumbnails {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .thumb {
+      border: 2px solid transparent;
+      border-radius: 14px;
+      overflow: hidden;
+      padding: 0;
+      background: #f3f6fb;
+      aspect-ratio: 1 / 1;
+      transition: 0.2s ease;
+    }
+
+    .thumb:hover,
+    .thumb.active {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Product information */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 17px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.08;
+      letter-spacing: -1.8px;
+      margin-bottom: 18px;
+    }
+
+    .short-description {
+      color: var(--muted);
+      max-width: 570px;
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+
+    .price-box {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-bottom: 23px;
+    }
+
+    .sale-price {
+      font-family: "Manrope", sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .regular-price {
+      color: #9aa2b1;
+      text-decoration: line-through;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .save {
+      color: #0f8c72;
+      background: #eafaf6;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .quantity-area {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      max-width: 260px;
+      padding: 7px 9px 7px 14px;
+      background: #f6f8fc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .quantity-area label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quantity-control button {
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 8px;
+      background: white;
+      color: var(--primary);
+      font-size: 20px;
+      font-weight: 700;
+      box-shadow: 0 2px 7px rgba(20, 30, 50, 0.07);
+    }
+
+    .quantity-control span {
+      min-width: 22px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .order-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 13px;
+      padding: 16px 22px;
+      color: white;
+      background: linear-gradient(135deg, var(--primary), #5877ed);
+      box-shadow: 0 12px 25px rgba(49, 87, 232, 0.22);
+      font-size: 16px;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .order-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(49, 87, 232, 0.28);
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .trust-row span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-row span::before {
+      content: "✓";
+      width: 18px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #eafaf6;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    /* Details */
+    .details {
+      padding: 75px 0;
+    }
+
+    .details-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 38px;
+      box-shadow: 0 10px 40px rgba(31, 45, 75, 0.05);
+    }
+
+    .section-label {
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .details h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: 30px;
+      letter-spacing: -0.7px;
+      margin-bottom: 13px;
+    }
+
+    .details p {
+      color: var(--muted);
+      max-width: 850px;
+    }
+
+    /* Order form */
+    .order-section {
+      padding: 30px 0 85px;
+      scroll-margin-top: 90px;
+    }
+
+    .order-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.7fr 1.3fr;
+    }
+
+    .order-summary {
+      padding: 38px;
+      background: linear-gradient(145deg, #f0f4ff, #f8fbff);
+      border-right: 1px solid var(--border);
+    }
+
+    .order-summary h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: 27px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .summary-text {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 13px 0;
+      border-bottom: 1px dashed #dce1eb;
+      font-size: 14px;
+    }
+
+    .summary-row span:first-child {
+      color: var(--muted);
+    }
+
+    .summary-row strong {
+      font-weight: 800;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .total-row strong {
+      color: var(--primary);
+      font-size: 24px;
+    }
+
+    .form-area {
+      padding: 38px;
+    }
+
+    .form-area h3 {
+      font-family: "Manrope", sans-serif;
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .form-subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 17px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #39445a;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid #dfe4ed;
+      background: #fbfcfe;
+      border-radius: 11px;
+      padding: 13px 14px;
+      outline: none;
+      color: var(--text);
+      transition: 0.2s ease;
+    }
+
+    .field textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(49, 87, 232, 0.08);
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: 0;
+      background: var(--text);
+      color: white;
+      padding: 15px 20px;
+      border-radius: 11px;
+      margin-top: 20px;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .form-note {
+      margin-top: 10px;
+      color: #8b94a6;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: white;
+      padding: 25px 0;
+      color: #8b94a6;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 200;
+      background: #172033;
+      color: white;
+      padding: 13px 17px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+      transform: translateY(100px);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+        max-width: 720px;
+        margin: auto;
+      }
+
+      .order-card {
+        grid-template-columns: 1fr;
+      }
+
+      .order-summary {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: min(100% - 22px, 1120px);
+      }
+
+      .hero {
+        padding: 30px 0 50px;
+      }
+
+      h1 {
+        font-size: 36px;
+      }
+
+      .sale-price {
+        font-size: 31px;
+      }
+
+      .details-card,
+      .order-summary,
+      .form-area {
+        padding: 24px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .nav {
+        min-height: 62px;
+      }
+
+      .brand {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container nav">
+      <a href="#" class="brand">VOROSHA<span>Gadget</span></a>
+      <button class="nav-btn" onclick="scrollToOrder()">Order Now</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Product Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div class="product-visual">
+          <div class="main-image-wrap">
+            <span class="discount-badge">20% OFF</span>
+            <img
+              id="mainImage"
+              class="main-image"
+              src="https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?auto=format&fit=crop&w=1000&q=85"
+              alt="Premium Product"
+            >
+          </div>
+
+          <div class="thumbnails">
+            <button class="thumb active" onclick="changeImage(this, 'https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?auto=format&fit=crop&w=1000&q=85')">
+              <img src="https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?auto=format&fit=crop&w=400&q=80" alt="Product gallery 1">
+            </button>
+
+            <button class="thumb" onclick="changeImage(this, 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=1000&q=85')">
+              <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=400&q=80" alt="Product gallery 2">
+            </button>
+
+            <button class="thumb" onclick="changeImage(this, 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=85')">
+              <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=400&q=80" alt="Product gallery 3">
+            </button>
+          </div>
+        </div>
+
+        <div class="product-info">
+          <div class="eyebrow">Premium Collection</div>
+
+          <h1>Premium Wireless Gadget</h1>
+
+          <p class="short-description">
+            Experience a cleaner, smarter and more comfortable everyday lifestyle
+            with our premium-quality gadget. Designed for style, comfort and
+            reliable everyday performance.
+          </p>
+
+          <div class="price-box">
+            <span class="sale-price">৳1,590</span>
+            <span class="regular-price">৳1,990</span>
+            <span class="save">Save ৳400</span>
+          </div>
+
+          <div class="quantity-area">
+            <label>Quantity</label>
+            <div class="quantity-control">
+              <button type="button" onclick="updateQuantity(-1)">−</button>
+              <span id="quantity">1</span>
+              <button type="button" onclick="updateQuantity(1)">+</button>
+            </div>
+          </div>
+
+          <button class="order-btn" onclick="scrollToOrder()">
+            Order Now — ৳<span id="heroTotal">1,590</span>
+          </button>
+
+          <div class="trust-row">
+            <span>Quality Product</span>
+            <span>Fast Delivery</span>
+            <span>Easy Ordering</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Product Description -->
+    <section class="details">
+      <div class="container">
+        <div class="details-card">
+          <div class="section-label">Product Details</div>
+          <h2>Made for your everyday needs</h2>
+          <p>
+            This premium product combines modern design with practical
+            functionality. Its lightweight build, elegant appearance and
+            user-friendly experience make it a great choice for everyday use.
+            Order yours today and enjoy a simple, reliable and stylish product
+            experience.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order Section -->
+    <section class="order-section" id="order">
+      <div class="container">
+
+        <div class="order-card">
+
+          <aside class="order-summary">
+            <div class="section-label">Your Order</div>
+            <h2>Complete your order</h2>
+            <p class="summary-text">
+              Fill in your delivery information and submit your order.
+            </p>
+
+            <div class="summary-row">
+              <span>Product</span>
+              <strong>Premium Gadget</strong>
+            </div>
+
+            <div class="summary-row">
+              <span>Unit Price</span>
+              <strong>৳1,590</strong>
+            </div>
+
+            <div class="summary-row">
+              <span>Quantity</span>
+              <strong id="summaryQuantity">1</strong>
+            </div>
+
+            <div class="total-row">
+              <span>Total</span>
+              <strong>৳<span id="summaryTotal">1,590</span></strong>
+            </div>
+          </aside>
+
+          <div class="form-area">
+            <h3>Delivery Information</h3>
+            <p class="form-subtitle">
+              Please provide the correct information for successful delivery.
+            </p>
+
+            <form id="orderForm">
+              <div class="form-grid">
+
+                <div class="field">
+                  <label for="name">Customer Name *</label>
+                  <input id="name" name="name" type="text" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="field">
+                  <label for="phone">Phone Number *</label>
+                  <input id="phone" name="phone" type="tel" placeholder="01XXXXXXXXX" required>
+                </div>
+
+                <div class="field full">
+                  <label for="email">Email Address</label>
+                  <input id="email" name="email" type="email" placeholder="example@email.com">
+                </div>
+
+                <div class="field full">
+                  <label for="address">Delivery Address *</label>
+                  <textarea id="address" name="address" placeholder="House/Road, Area, Upazila, District" required></textarea>
+                </div>
+
+              </div>
+
+              <button class="submit-btn" type="submit">
+                Confirm Order — ৳<span id="formTotal">1,590</span>
+              </button>
+
+              <p class="form-note">
+                Your information will be used only for order and delivery purposes.
+              </p>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 VOROSHA Gadget. All rights reserved.
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const unitPrice = 1590;
+    let quantity = 1;
+
+    function formatBDT(number) {
+      return number.toLocaleString("en-IN");
+    }
+
+    function updateUI() {
+      const total = unitPrice * quantity;
+
+      document.getElementById("quantity").textContent = quantity;
+      document.getElementById("summaryQuantity").textContent = quantity;
+      document.getElementById("heroTotal").textContent = formatBDT(total);
+      document.getElementById("summaryTotal").textContent = formatBDT(total);
+      document.getElementById("formTotal").textContent = formatBDT(total);
+    }
+
+    function updateQuantity(change) {
+      quantity += change;
+
+      if (quantity < 1) quantity = 1;
+      if (quantity > 20) quantity = 20;
+
+      updateUI();
+    }
+
+    function changeImage(button, imageUrl) {
+      const mainImage = document.getElementById("mainImage");
+
+      mainImage.style.opacity = "0";
+
+      setTimeout(() => {
+        mainImage.src = imageUrl;
+        mainImage.style.opacity = "1";
+      }, 120);
+
+      document.querySelectorAll(".thumb").forEach((item) => {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+    }
+
+    function scrollToOrder() {
+      document.getElementById("order").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3500);
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+
+      showToast(
+        `Thank you, ${name}! Your order has been prepared. Backend connection is not active yet.`
+      );
+
+      this.reset();
+    });
+
+    updateUI();
+  </script>
+
+</body>
+</html>
